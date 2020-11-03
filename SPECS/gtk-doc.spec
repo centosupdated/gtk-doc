@@ -4,12 +4,16 @@
 
 Name: gtk-doc
 Version: 1.28
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: API documentation generation tool for GTK+ and GNOME
 
 License: GPLv2+ and GFDL
 URL: http://www.gtk.org/gtk-doc
 Source0: http://download.gnome.org/sources/gtk-doc/1.28/gtk-doc-%{version}.tar.xz
+
+# Backported from upstream
+# https://bugzilla.redhat.com/show_bug.cgi?id=1634770
+Patch0: 0001-Please-make-the-output-reproducible.patch
 
 BuildRequires: dblatex
 BuildRequires: docbook-utils
@@ -61,6 +65,10 @@ make check || make check
 %{_libdir}/cmake/
 
 %changelog
+* Mon Jul 20 2020 Kalev Lember <klember@redhat.com> - 1.28-2
+- Backport a patch to fix x86_64/i686 differences in generated documentation
+- Resolves: #1634770
+
 * Sat Mar 24 2018 Kalev Lember <klember@redhat.com> - 1.28-1
 - Update to 1.28
 - Switch to Python 3 (#1509660)
