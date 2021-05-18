@@ -4,7 +4,7 @@
 
 Name: gtk-doc
 Version: 1.28
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: API documentation generation tool for GTK+ and GNOME
 
 License: GPLv2+ and GFDL
@@ -14,6 +14,10 @@ Source0: http://download.gnome.org/sources/gtk-doc/1.28/gtk-doc-%{version}.tar.x
 # Backported from upstream
 # https://bugzilla.redhat.com/show_bug.cgi?id=1634770
 Patch0: 0001-Please-make-the-output-reproducible.patch
+
+# Backported from upstream
+# https://bugzilla.redhat.com/show_bug.cgi?id=1853142
+Patch1: 0001-scangobj-Make-G_MAXINT-appear-as-such-on-32-bit.patch
 
 BuildRequires: dblatex
 BuildRequires: docbook-utils
@@ -65,6 +69,10 @@ make check || make check
 %{_libdir}/cmake/
 
 %changelog
+* Mon Feb 01 2021 Kalev Lember <klember@redhat.com> - 1.28-3
+- Backport an upstream patch to fix G_MAXINT appearing as G_MAXLONG on 32 bit
+- Related: #1853142
+
 * Mon Jul 20 2020 Kalev Lember <klember@redhat.com> - 1.28-2
 - Backport a patch to fix x86_64/i686 differences in generated documentation
 - Resolves: #1634770
